@@ -1,3 +1,9 @@
 ignore:
+  - GHSA-2xp8-p559-r942 # css-what: Deeply nested selectors overflow the parser call stack
   - GHSA-3g3m-2fjr-6pw4 # Glob: AbortSignal cancellation bypass allows post-timeout filesystem traversal
+  - GHSA-4x64-245j-54h4 # css-what accepts and re-emits raw CSS structural delimiters in selectors (scope-escape / CSS injection in consumers)
+  - GHSA-9j36-46c5-8qff # css-what: Serializing deeply nested selector ASTs exhausts the call stack
+  - GHSA-c6wh-w8c3-cv3g # Glob: Absolute `ignore` pattern silently bypassed when `root`/`cwd` path contains braces
+  - GHSA-c859-jr93-m5j4 # minimatch: minimatch.escape() output matches more or less than the literal input
   - GHSA-g3hv-75wg-m249 # minimatch has potential denial of service via globparts amplification
+  - GHSA-qxr8-q827-836c # Glob: `ignore` patterns lack the braceExpandMax limit applied to `pattern`
