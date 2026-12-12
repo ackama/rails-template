@@ -1,12 +1,3 @@
-insert_into_file! "config/environments/production.rb",
-                  after: /.*config.active_storage.service = :local\n/ do
-  <<~RUBY
-    # use :disabled unless the app generates image variants, as the processors
-    # require extra dependencies (e.g. the image_processing gem, and more)
-    config.active_storage.variant_processor = :disabled
-  RUBY
-end
-
 gsub_file! "config/environments/production.rb",
            "config.assume_ssl = true",
            <<~RUBY

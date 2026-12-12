@@ -14,6 +14,10 @@ insert_into_file! "config/application.rb", before: /^  end/ do
   # the empty line at the beginning of this string is required
   <<-RUBY
 
+    # use :disabled unless the app generates image variants, as the processors
+    # require extra dependencies (e.g. the image_processing gem, and more)
+    config.active_storage.variant_processor = :disabled
+
     # load config/app.yml into Rails.application.config.app.*
     config.app = config_for(:app)
 
