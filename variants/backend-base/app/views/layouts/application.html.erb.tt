@@ -1,10 +1,16 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>
       <%%= strip_tags(yield(:title)) + " - " if content_for?(:title) %>
       <%= app_const_base.titleize %>
     </title>
+
+    <%%# Prevents the full URL, including potentially sensitive query strings being sent to external origins %>
+    <meta name="referrer" content="origin-when-cross-origin">
 
     <%%= render "application/analytics/head" %>
 
@@ -20,12 +26,6 @@
     <%%= javascript_pack_tag "application", "data-turbolinks-track": "reload", defer: true, nonce: true %>
 
     <%%= yield(:head) %>
-
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <%%# Prevents the full URL, including potentially sensitive query strings being sent to external origins %>
-    <meta name="referrer" content="origin-when-cross-origin">
 
     <%%# Specifies the default name of home screen bookmark in iOS %>
     <meta name="apple-mobile-web-app-title" content="<%= app_const_base.titleize %>">
